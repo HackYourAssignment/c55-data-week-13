@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: fct_daily_borough_stats
+
+    description: >
+
+      one row per pickup_borough and pickup_date,the source lineage(built from stg_trips
+      and stg_zones), and atleast one known caveat(we drop rows in staging where pickup location
+      id is null))
+    test:
+      dbt_utils.unique_combination_of_columns:
+        combination_of_columns:
+          - pickup_borough
+          - pickup_date
+    columns:
+      - name: pickup_borough
+        description: groups trips by the pickup_borough, which is derived from the pickup_location_id and the stg_zones table
+
+      - name: pickup_date
+        description: groups trips by the pickup_date, which is derived from the pickup_datetime in stg_trips
+
+      - name: trip_count
+        description: counts the number of trips for each pickup_borough and pickup_date combination
+      - name: total_fare
+        description: sums the fare_amount for each pickup_borough and pickup_date combination
+      - name: avg_tip_pct
+        description: calculates the average tip percentage for each pickup_borough and pickup_date combination
+      - name: avg_trip_distance
+        description: calculates the average trip distance for each pickup_borough and pickup_date combination percentage
