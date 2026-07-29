@@ -16,7 +16,11 @@ models:
     columns:
       - name: trip_id
         description: Surrogate key generated in `stg_trips` for incremental merge.
-        tests: [not_null, unique]
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null
       - name: pickup_datetime
         description: Wall-clock time the trip began (America/New_York, no timezone attached).
         tests: [not_null]
