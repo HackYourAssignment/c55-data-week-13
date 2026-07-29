@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: nyc_taxi
+    schema: nyc_yellow
+    tables:
+      - name: raw_trips
+        description: One trip per row with detailed information
+      - name: raw_zones
+        description: a table for taxi zones and their boroughs

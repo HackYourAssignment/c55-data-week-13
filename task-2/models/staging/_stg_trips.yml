@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: cleaned green taxi trips,one row per trip
+    columns:
+      - name: pickup_datetime
+        description: When trip started. This is used to group trips by day in the mart
+        tests:
+          - not_null
+        
+      - name: pickup_location_id
+        description: TLC location ID of the pickup location. This is used to join to the zones table in the mart
+        tests:
+          - not_null
+      - name: fare_amount
+        description: Total fare amount for the trip
+        
+      - name: tip_amount
+        description: Tip amount for the trip
+        
+      - name: trip_distance
+        description: Distance of the trip
+        
+      - name: tip_pct
+        description: Percentage of the fare that was tipped
+      

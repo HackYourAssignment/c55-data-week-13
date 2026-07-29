@@ -5,6 +5,7 @@
 Paste the URL of your successful Job run from the Databricks UI address bar:
 
 `___`
+https://adb-7405619530719547.7.azuredatabricks.net/jobs/727982853732525/runs/959594307168856?o=7405619530719547
 
 ## Screenshots
 
@@ -21,3 +22,5 @@ Ensure the following screenshot files exist in `task-3/screenshots/`:
 Write two to three sentences comparing Databricks Jobs and Apache Airflow in your own words:
 
 `___`
+
+I would schedule Databricks when I want to see job runs in UI and Apache Airflow when I want to focus on dag runs and task logs
