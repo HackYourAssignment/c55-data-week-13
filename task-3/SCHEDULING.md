@@ -2,8 +2,7 @@
 
 ## Databricks Job Run URL
 
-Paste the URL of your successful Job run from the Databricks UI address bar: https://adb-7405619530719547.7.azuredatabricks.net/jobs/282713845764221?o=7405619530719547
-
+Paste the URL of your successful Job run from the Databricks UI address bar: https://adb-7405619530719547.7.azuredatabricks.net/jobs/282713845764221/runs/984569826693564?o=7405619530719547
 `___`
 
 ## Screenshots
