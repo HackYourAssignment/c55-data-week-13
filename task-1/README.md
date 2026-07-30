@@ -12,3 +12,31 @@ Add your Databricks notebook here.
 - Two or three sentences on when you would choose PySpark versus dbt SQL.
 
 See the [Week 13 assignment](https://www.notion.so/hackyourfuture/Assignment-2af50f64ffc98112b371c42a3f469749) for full requirements.
+
+**reference:**
+from pyspark.sql import functions as F
+
+trips = spark.read.table("hyf.nyc_yellow.raw_trips")
+zones = spark.read.table("hyf.nyc_yellow.raw_zones")
+
+**Question 1:**
+
+borough_counts = (
+    trips
+    .join(zones, trips.pickup_location_id == zones.location_id)
+    .groupBy("borough")
+    .agg(F.count("*").alias("trip_count"))
+    .orderBy(F.col("trip_count").desc())
+)
+
+borough_counts.show(1)
+
+**Question 2:**
+payment_avg = (
+    trips
+    .groupBy("payment_type")
+    .agg(F.round(F.avg("total_amount"), 2).alias("avg_total_amount"))
+    .orderBy("payment_type")
+)
+
+payment_avg.show()
