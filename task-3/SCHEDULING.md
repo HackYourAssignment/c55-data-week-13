@@ -2,7 +2,7 @@
 
 ## Databricks Job Run URL
 
-Paste the URL of your successful Job run from the Databricks UI address bar:
+Paste the URL of your successful Job run from the Databricks UI address bar: https://adb-7405619530719547.7.azuredatabricks.net/jobs/282713845764221?o=7405619530719547
 
 `___`
 
@@ -18,6 +18,7 @@ Ensure the following screenshot files exist in `task-3/screenshots/`:
 
 ### When would you choose Databricks Jobs versus Apache Airflow for pipeline orchestration?
 
-Write two to three sentences comparing Databricks Jobs and Apache Airflow in your own words:
+Write two to three sentences comparing Databricks Jobs and Apache Airflow in your own words: in databricks u find everything in its own catagory with a very well made UI except for monitoring, seeing all the jobs clearly in one UI with whats failed and what succeeded in airflow looks simplest on the eyes
+databricks on the otherhand even tho more userfriendly and has more advantages (notebooks) unless u need them airflow is simpler to monitor if thats the only goal
 
 `___`
