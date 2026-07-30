@@ -100,6 +100,7 @@ web_modules/
 .yarn-integrity
 
 # dotenv environment variable files
+.venv/
 .env
 .env.*
 !.env.example
@@ -172,3 +173,11 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
+# dbt build & package artifacts
+task-2/target/
+task-2/dbt_packages/
+task-2/logs/
+
+# Local configuration & credentials
+task-2/profiles.yml
+task-2/.user.yml
