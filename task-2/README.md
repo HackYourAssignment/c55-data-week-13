@@ -1,12 +1,53 @@
-# Task 2: dbt on Databricks
+# Task 2 — dbt on Databricks
 
-Copy your **Week 10 dbt project** into this folder (or start from the `week-13-ch-4-dbt` branch of [nyc-taxi-dbt-reference](https://github.com/lassebenni/nyc-taxi-dbt-reference)).
+## 1. Create local secret files
 
-**Required changes:**
+```bash
+cp profiles.yml.example profiles.yml
+cp ../.env.example ../.env
+```
 
-1. Install `dbt-databricks` locally (`pip install dbt-databricks` or `uv tool install dbt-databricks`).
-2. Copy `profiles.yml.example` to `profiles.yml` (git-ignored) and export the env vars from `.env.example`.
-3. Configure `fct_trips` as `materialized='incremental'` with `incremental_strategy='merge'` and a real `unique_key`.
-4. Run `dbt build --select fct_trips --full-refresh` for the baseline, then `dbt build --select fct_trips` for the incremental rerun. Document both timings plus your explanation in `WRITEUP.md`.
+Fill `../.env` with your own values. Never commit `.env`, `profiles.yml`, or a token.
 
-**Do not commit:** `profiles.yml`, `.env`, or any Databricks token.
+## 2. Load the environment in Git Bash
+
+```bash
+export MSYS2_ENV_CONV_EXCL='DATABRICKS_HTTP_PATH'
+set -a
+source ../.env
+set +a
+```
+
+## 3. Install and verify
+
+```bash
+uv sync
+uv run dbt deps
+uv run dbt debug
+uv run dbt show --inline "select session_user() as dbt_identity"
+```
+
+The identity must be your own Databricks user, not the teacher's account.
+
+## 4. Create dependencies once
+
+```bash
+uv run dbt run --select +fct_trips
+```
+
+## 5. Required timed runs
+
+```bash
+uv run dbt build --select fct_trips --full-refresh
+uv run dbt build --select fct_trips
+```
+
+Copy the real times to `WRITEUP.md`.
+
+## 6. Verify Delta history
+
+```sql
+DESCRIBE HISTORY hyf.dev_halyna.fct_trips;
+```
+
+Save the result or screenshot and reference it in `WRITEUP.md`.

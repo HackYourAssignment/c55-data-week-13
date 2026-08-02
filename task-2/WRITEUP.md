@@ -1,24 +1,47 @@
-# Task 2 write-up: incremental build timings & Delta history
+# Task 2 — dbt on Databricks and incremental models
 
-Fill in after running `dbt build --select fct_trips --full-refresh` baseline followed by `dbt build --select fct_trips` incremental rerun against Databricks.
+## Connection check
 
-## First build (full / initial load with --full-refresh)
+- Target catalog: `hyf`
+- Target schema: `dev_halyna`
+- SQL warehouse: `hyf-dbt-warehouse`
+- `dbt debug`: PASS
 
-- **Wall-clock time:**
-- **Notes:** (optional: warehouse size, any errors you fixed)
+## Build timings
 
-## Second build (incremental rerun)
+| Run | Command | Real wall-clock time |
+|---|---|---:|
+| Initial full build | `dbt build --select fct_trips --full-refresh` | 2m8.436s |
+| Incremental rerun | `dbt build --select fct_trips` | 1m54.189s |
 
-- **Wall-clock time:**
+The incremental rerun was modestly faster because `is_incremental()` returned
+true after the target Delta table already existed. The filter using `{{ this }}`
+read the maximum existing `pickup_datetime` from the current `fct_trips` table
+and processed only rows with a strictly newer timestamp instead of rebuilding
+the complete trip history.
 
-## Why was the second run faster?
+The incremental boundary uses `>` rather than `>=`. This prevents rows at the
+existing maximum timestamp from being processed repeatedly and avoids duplicate
+boundary records.
 
-Write two or three sentences in your own words (see the assignment for the concepts you must name):
+The measured difference was relatively small because the total wall-clock time
+also includes dbt startup, SQL warehouse execution, Delta `MERGE`, and data
+tests. However, the Delta table history confirms that the second run used the
+incremental `MERGE` strategy rather than performing another full table rebuild.
 
-`___`
+## Delta history proof
 
-## Delta Table History (DESCRIBE HISTORY)
+ The following command was executed in Databricks SQL Editor:
 
-Paste the output or summary of `DESCRIBE HISTORY hyf.dev_yourname.fct_trips` (showing `CREATE OR REPLACE TABLE` and `MERGE` operations) or reference a screenshot:
+```sql
+DESCRIBE HISTORY hyf.dev_halyna.fct_trips;
+```
 
-`___`
+The Delta history shows:
+
+CREATE OR REPLACE TABLE AS SELECT for the full-refresh builds;
+MERGE for the incremental reruns.
+
+Evidence:
+
+- Suggested screenshot path: `screenshots/delta_history.png`.

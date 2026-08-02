@@ -1,23 +1,47 @@
-# Task 3 Write-up: Git-backed Job Scheduling
+# Task 3 — Git-backed Databricks Job
 
-## Databricks Job Run URL
+## Job configuration
 
-Paste the URL of your successful Job run from the Databricks UI address bar:
+- Job name: `dev_halyna_fct_trips`
+- Task name: `dbt_fct_trips`
+- Source: Git provider
+- Repository: `https://github.com/halyna1995/c55-data-week-13.git`
+- Branch: `main`
+- Project directory: `task-2`
+- SQL warehouse: `hyf-dbt-warehouse`
+- Catalog: `hyf`
+- Schema: `dev_halyna`
+- Commands:
 
-`___`
+```text
+dbt deps
+dbt build --select fct_trips
+```
 
-## Screenshots
+## Job Run URL
 
-Ensure the following screenshot files exist in `task-3/screenshots/`:
+https://adb-7405619530719547.7.azuredatabricks.net/jobs/872113922216601?o=7405619530719547
 
-1. `job_config.png` — Showing the dbt task configuration with Git repository URL, branch `main`, path `task-2`, and warehouse `hyf-dbt-warehouse`.
-2. `job_run_success.png` — Showing a successful run log with a green checkmark and stdout execution output.
-3. `job_schedule_paused.png` — Showing the scheduled trigger set to **Paused**.
+The Job completed successfully. The incremental fct_trips model was created,
+and all three dbt data tests passed. The final output showed:
+PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=4
 
-## Orchestration Comparison
+## Required screenshots
 
-### When would you choose Databricks Jobs versus Apache Airflow for pipeline orchestration?
+- [ ] [`screenshots/job_config.png`](screenshots/job_config.png)
+- [ ] [`screenshots/job_success.png`](screenshots/job_success.png)
+- [ ] [`screenshots/paused_schedule.png`](screenshots/paused_schedule.png)
 
-Write two to three sentences comparing Databricks Jobs and Apache Airflow in your own words:
 
-`___`
+## Databricks Jobs versus Airflow
+
+I would use a Databricks Job when the workflow is Databricks-native, for example
+a dbt task, SQL task, or notebook that reads and writes Unity Catalog tables.
+I would use Airflow when one pipeline must coordinate several external systems,
+for example an API, Azure Storage, Postgres, Databricks, and notifications.
+
+## Schedule safety
+
+A daily schedule was added and immediately paused. This demonstrates that the
+Job can run automatically while preventing unnecessary use of the shared class
+compute budget.

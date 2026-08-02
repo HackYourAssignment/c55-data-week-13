@@ -1,16 +1,19 @@
-# AI Usage Log
+# AI assistance log
 
-Record at least one point where you used an AI coding assistant (ChatGPT, Claude, Cursor, GitHub Copilot, Gemini, etc.) during this assignment.
+## Where I used an LLM
 
-## Interaction 1
+I used ChatGPT while debugging the local dbt-to-Databricks setup and while
+organising the assignment repository. The main issues discussed were:
 
-- **Tool used:** (e.g. ChatGPT / Cursor / Claude)
-- **Task / Problem:** (e.g. debugging dbt connection profile / writing PySpark join / configuring Job trigger)
-- **Prompt sent:**
-  > `___`
-- **Output provided by AI:**
-  > `___`
-- **What I kept, changed, or rejected, and why:**
-  > `___`
+- the Databricks adapter and `dbt_utils` package were missing;
+- Git Bash converted `/sql/1.0/warehouses/...` into a Windows path;
+- the source schema was incorrectly set to `public` instead of `nyc_yellow`;
+- dbt initially authenticated with another user's token;
+- the assignment repository contained only empty placeholder files.
 
-*(Ensure no personal passwords, Databricks tokens, or unapproved credentials are included in prompts or logged outputs.)*
+## How I checked the advice
+
+I did not accept the suggestions blindly. I checked them with `dbt --version`,
+`dbt deps`, `dbt debug`, `session_user()`, compiled SQL, and the Databricks error
+messages. I also kept all real tokens outside Git and left real timings,
+Job URLs, and screenshots as manual evidence rather than inventing results.
